@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Magnif(ai)</title>
+    <link rel="stylesheet" href="styles.css?v=source-label-position">
+    <script src="content.js" defer></script>
+    <script src="app.js?v=checkbox-click" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Magnif(ai)</h1>
+      <button type="button" id="about-open">About</button>
+    </header>
+
+    <main>
+      <dialog id="about-dialog" aria-labelledby="about-heading" tabindex="-1">
+        <div class="about-top">
+          <h2 id="about-heading" class="visually-hidden">About</h2>
+          <button type="button" id="about-close">Close</button>
+        </div>
+        <p>Photographs can be read in more than one way. This site brings together interpretations from people and AI models of the same images. You can add your own response or skip it, compare the others, and reveal each source when you're ready.</p>
+      </dialog>
+
+      <dialog id="image-dialog" aria-label="Expanded photograph" tabindex="-1">
+        <button type="button" id="image-close" aria-label="Close expanded image">Close</button>
+        <img id="expanded-photo" alt="">
+      </dialog>
+
+      <div class="workspace">
+        <div class="photo-panel">
+          <div class="photo-frame">
+            <button type="button" id="previous" aria-label="Previous photograph">←</button>
+            <figure>
+              <img id="photo" src="assets/plaza.jpg" alt="Nighttime outdoor scene with stone bollards in the foreground and people in the distance.">
+            </figure>
+            <button type="button" id="next" aria-label="Next photograph">→</button>
+          </div>
+          <div class="photo-meta">
+            <span id="photo-count" aria-live="polite">1 / 6</span>
+            <button type="button" id="expand-image">Expand image</button>
+          </div>
+        </div>
+
+        <div class="story-panel">
+          <form id="interpretation-form">
+            <div class="writing-field">
+              <label for="interpretation">Describe and interpret this photograph in your own words. Include any details that stand out to you.</label>
+              <textarea id="interpretation" rows="8"></textarea>
+            </div>
+            <div class="actions">
+              <button type="button" id="skip">Skip writing</button>
+              <button type="submit">Compare responses</button>
+            </div>
+            <label class="save-option" for="save-response">
+              <input type="checkbox" id="save-response">
+              <span class="checkbox-box" aria-hidden="true"></span>
+              <span>Share this response anonymously after review</span>
+            </label>
+          </form>
+
+          <section id="comparison" hidden tabindex="-1" aria-label="Responses">
+            <div id="own-response" hidden>
+              <h2>Your interpretation</h2>
+              <p id="own-text"></p>
+            </div>
+            <div class="response-grid" id="responses"></div>
+          </section>
+
+          <div id="submission-controls" hidden>
+            <p id="submission-status" role="status"></p>
+            <button type="button" id="withdraw-submission" hidden>Withdraw saved response</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
